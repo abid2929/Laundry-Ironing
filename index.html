@@ -1,760 +1,394 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>লন্ড্রি ও আয়রনিং সার্ভিস - বসুন্ধরা</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #1e6fcc;
-            --primary-dark: #0d5ab8;
-            --secondary: #00c9ff;
-            --accent: #4dd0e1;
-            --dark: #0a1929;
-            --light: #f0f7ff;
-            --white: #ffffff;
-            --gray: #546e7a;
-            --shadow: rgba(30, 111, 204, 0.15);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Hind Siliguri', sans-serif;
-            background: linear-gradient(135deg, #f0f7ff 0%, #e3f2fd 100%);
-            color: var(--dark);
-            overflow-x: hidden;
-            line-height: 1.7;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Header */
-        header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            padding: 2rem 0;
-            box-shadow: 0 4px 20px var(--shadow);
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 2rem;
-        }
-
-        .logo-section h1 {
-            font-family: 'Tiro Bangla', serif;
-            color: var(--white);
-            font-size: 2.5rem;
-            font-weight: 700;
-        }
-
-        .logo-section p {
-            color: var(--light);
-            font-size: 1.1rem;
-            margin-top: 0.5rem;
-        }
-
-        .quick-contact {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .contact-btn {
-            background: var(--white);
-            color: var(--primary);
-            padding: 0.8rem 1.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-
-        .contact-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 25px rgba(0,0,0,0.2);
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 4rem 0;
-            text-align: center;
-        }
-
-        .hero h2 {
-            font-family: 'Tiro Bangla', serif;
-            font-size: 2.8rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-
-        .hero-tagline {
-            font-size: 1.3rem;
-            color: var(--gray);
-            margin-bottom: 2rem;
-        }
-
-        /* Main CTA Button */
-        .main-cta-btn {
-            background: linear-gradient(135deg, #25D366 0%, #20BA5A 100%);
-            color: var(--white);
-            font-size: 1.5rem;
-            font-weight: 700;
-            padding: 1.5rem 3rem;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
-            transition: all 0.3s ease;
-            margin: 2rem 0;
-            font-family: 'Hind Siliguri', sans-serif;
-            animation: pulse-grow 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse-grow {
-            0%, 100% {
-                transform: scale(1);
-                box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
-            }
-            50% {
-                transform: scale(1.05);
-                box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
-            }
-        }
-
-        .main-cta-btn:hover {
-            transform: scale(1.08);
-            box-shadow: 0 15px 50px rgba(37, 211, 102, 0.6);
-            animation: none;
-        }
-
-        /* Services Section */
-        .services {
-            background: var(--white);
-            border-radius: 30px;
-            padding: 3rem;
-            margin: 3rem 0;
-            box-shadow: 0 10px 40px var(--shadow);
-        }
-
-        .services h3 {
-            font-family: 'Tiro Bangla', serif;
-            font-size: 2.2rem;
-            color: var(--primary);
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .service-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .service-item {
-            background: linear-gradient(135deg, var(--light) 0%, var(--white) 100%);
-            padding: 1.5rem;
-            border-radius: 15px;
-            border-left: 4px solid var(--primary);
-            transition: all 0.3s ease;
-        }
-
-        .service-item:hover {
-            transform: translateX(10px);
-            box-shadow: 0 5px 20px var(--shadow);
-        }
-
-        .service-item h4 {
-            font-size: 1.3rem;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .checkmark {
-            color: var(--secondary);
-            font-size: 1.5rem;
-        }
-
-        /* Modal Styles */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(5px);
-        }
-
-        .modal.show {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-content {
-            background: var(--white);
-            border-radius: 25px;
-            width: 90%;
-            max-width: 600px;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            position: relative;
-        }
-
-        .close-btn {
-            position: absolute;
-            right: 20px;
-            top: 20px;
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--gray);
-            cursor: pointer;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            transition: all 0.3s ease;
-            z-index: 10;
-        }
-
-        .close-btn:hover {
-            background: var(--light);
-            color: var(--primary);
-            transform: rotate(90deg);
-        }
-
-        .modal-header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: var(--white);
-            padding: 2rem;
-            border-radius: 25px 25px 0 0;
-            text-align: center;
-        }
-
-        .modal-header h3 {
-            font-family: 'Tiro Bangla', serif;
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .modal-body {
-            padding: 2rem;
-        }
-
-        .form-step {
-            margin-bottom: 2rem;
-        }
-
-        .form-step label {
-            display: block;
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--dark);
-            margin-bottom: 1rem;
-        }
-
-        .step-number {
-            display: inline-block;
-            background: var(--primary);
-            color: var(--white);
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 32px;
-            margin-right: 0.5rem;
-        }
-
-        .required {
-            color: #f44336;
-            font-size: 1.3rem;
-        }
-
-        .form-step input[type="text"] {
-            width: 100%;
-            padding: 1.2rem 1.5rem;
-            border: 2px solid #e0e0e0;
-            border-radius: 15px;
-            font-size: 1.1rem;
-            font-family: 'Hind Siliguri', sans-serif;
-            transition: all 0.3s ease;
-            background: var(--light);
-        }
-
-        .form-step input[type="text"]:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: var(--white);
-            box-shadow: 0 0 0 3px rgba(30, 111, 204, 0.1);
-        }
-
-        .service-selection {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 1rem;
-        }
-
-        .service-card {
-            cursor: pointer;
-            position: relative;
-        }
-
-        .service-card input[type="radio"] {
-            position: absolute;
-            opacity: 0;
-        }
-
-        .card-content {
-            background: var(--light);
-            border: 3px solid #e0e0e0;
-            border-radius: 15px;
-            padding: 1.5rem 1rem;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .service-card:hover .card-content {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .service-card input[type="radio"]:checked + .card-content {
-            background: var(--white);
-            border-color: #25D366;
-            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.3);
-            transform: scale(1.05);
-        }
-
-        .service-icon {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .service-name {
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--dark);
-            margin-bottom: 0.3rem;
-        }
-
-        .service-desc {
-            font-size: 0.9rem;
-            color: var(--gray);
-        }
-
-        .error-msg {
-            display: none;
-            color: #f44336;
-            font-size: 0.95rem;
-            margin-top: 0.5rem;
-            padding: 0.5rem;
-            background: #ffebee;
-            border-radius: 8px;
-            border-left: 4px solid #f44336;
-        }
-
-        .error-msg.show {
-            display: block;
-            animation: shake 0.5s ease;
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
-        }
-
-        .submit-order-btn {
-            width: 100%;
-            background: linear-gradient(135deg, #25D366 0%, #20BA5A 100%);
-            color: var(--white);
-            font-size: 1.3rem;
-            font-weight: 700;
-            padding: 1.3rem 2rem;
-            border: none;
-            border-radius: 15px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.8rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
-            font-family: 'Hind Siliguri', sans-serif;
-            margin-top: 1rem;
-        }
-
-        .submit-order-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
-        }
-
-        /* Contact Section */
-        .contact {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: var(--white);
-            padding: 3rem;
-            border-radius: 30px;
-            margin: 3rem 0;
-            text-align: center;
-            box-shadow: 0 10px 40px var(--shadow);
-        }
-
-        .contact h3 {
-            font-family: 'Tiro Bangla', serif;
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-
-        .contact-detail {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 1.5rem 2rem;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-        }
-
-        .contact-detail:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: scale(1.05);
-        }
-
-        .contact-detail h4 {
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-            opacity: 0.9;
-        }
-
-        .contact-detail p {
-            font-size: 1.3rem;
-            font-weight: 600;
-        }
-
-        .direct-whatsapp {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.8rem;
-            background: #25D366;
-            color: var(--white);
-            padding: 1.2rem 2.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-top: 2rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
-        }
-
-        .direct-whatsapp:hover {
-            background: #20BA5A;
-            transform: scale(1.05);
-            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--dark);
-            color: var(--white);
-            text-align: center;
-            padding: 2rem;
-            margin-top: 3rem;
-        }
-
-        footer p {
-            opacity: 0.8;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h2 {
-                font-size: 2rem;
-            }
-
-            .logo-section h1 {
-                font-size: 1.8rem;
-            }
-
-            .main-cta-btn {
-                font-size: 1.2rem;
-                padding: 1.2rem 2rem;
-            }
-
-            .modal-content {
-                width: 95%;
-            }
-
-            .header-content {
-                text-align: center;
-                justify-content: center;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>লন্ড্রি ও আয়রনিং সার্ভিস | বসুন্ধরা আ/এ, ঢাকা</title>
+<meta name="description" content="বসুন্ধরা আবাসিক এলাকায় ফ্রি পিকআপ ও ডেলিভারিসহ পেশাদার লন্ড্রি, আয়রনিং, ড্রাই ক্লিনিং ও স্টিম ক্লিনিং সেবা। WhatsApp এ এক ক্লিকে অর্ডার করুন।">
+<meta name="theme-color" content="#0b2140">
+<meta property="og:title" content="লন্ড্রি ও আয়রনিং সার্ভিস | বসুন্ধরা">
+<meta property="og:description" content="ফ্রি পিকআপ ও ডেলিভারি। ওয়াশ, আয়রন, ড্রাই ক্লিনিং, স্টিম ক্লিনিং।">
+<meta property="og:image" content="images/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b2140'/%3E%3Cpath d='M22 18l6-4h8l6 4 8 6-5 7-4-3v20H23V28l-4 3-5-7z' fill='%2333c3d6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="logo-section">
-                    <h1>🧺 লন্ড্রি ও আয়রনিং সার্ভিস</h1>
-                    <p>বসুন্ধরা আবাসিক এলাকা, ঢাকা</p>
-                </div>
-                <div class="quick-contact">
-                    <a href="tel:+8801779493058" class="contact-btn">
-                        📞 +880 1779-493058
 
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span>✦ বসুন্ধরা আ/এ জুড়ে <b>ফ্রি পিকআপ ও ডেলিভারি</b></span>
+    <a href="tel:+8801779493058" class="topbar-call">হটলাইন: <span class="num">01779-493058</span></a>
+  </div>
+</div>
 
-                    </a>
-                    <a href="tel:+8801775776473" class="contact-btn">
-                        📞   +880 1775-776473 
-                    </a>
-                </div>
-            </div>
+<header class="header" id="header">
+  <div class="wrap header-in">
+    <a href="#top" class="brand" aria-label="লন্ড্রি ও আয়রনিং সার্ভিস">
+      <span class="brand-mark">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 11l5-3h6l5 3 7 5-4 6-3-2v17H16V20l-3 2-4-6z" fill="currentColor"/><circle cx="34" cy="34" r="7" fill="#fff"/><path d="M34 29c2 2.4 3.2 4 3.2 5.4a3.2 3.2 0 01-6.4 0c0-1.4 1.2-3 3.2-5.4z" fill="#19b6c9"/></svg>
+      </span>
+      <span class="brand-text"><b>লন্ড্রি ও আয়রনিং</b><small>বসুন্ধরা আ/এ, ঢাকা</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#services">সেবাসমূহ</a>
+      <a href="#how">কিভাবে কাজ করে</a>
+      <a href="#why">কেন আমরা</a>
+      <a href="#faq">প্রশ্নোত্তর</a>
+      <a href="#contact">যোগাযোগ</a>
+      <a href="#order" class="nav-cta-m">অর্ডার করুন</a>
+    </nav>
+    <a href="#order" class="btn btn-primary header-cta">অর্ডার করুন</a>
+    <button class="menu-btn" id="menuBtn" aria-label="মেনু"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy reveal">
+      <span class="eyebrow"><i></i> বসুন্ধরার বিশ্বস্ত লন্ড্রি সেবা</span>
+      <h1>আপনার কাপড়ের যত্ন,<br><span class="grad">আমাদের দায়িত্ব</span></h1>
+      <p class="lead">ওয়াশ, আয়রন, ড্রাই ক্লিনিং ও স্টিম ক্লিনিং — বাসা থেকে কাপড় নিয়ে যাই, ঝকঝকে পরিষ্কার ও ভাঁজ করে আবার পৌঁছে দিই। আপনি শুধু একটা মেসেজ দিন।</p>
+      <div class="hero-actions">
+        <a href="#order" class="btn btn-primary btn-lg">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          এখনই পিকআপ বুক করুন
+        </a>
+        <a href="tel:+8801779493058" class="btn btn-ghost btn-lg">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>
+          কল করুন
+        </a>
+      </div>
+      <ul class="hero-trust">
+        <li><b>ফ্রি</b><span>পিকআপ ও ডেলিভারি</span></li>
+        <li><b>৫ ধরনের</b><span>পরিষ্কার সেবা</span></li>
+        <li><b>দরজায়</b><span>সেবা পৌঁছে যায়</span></li>
+      </ul>
+    </div>
+    <div class="hero-media reveal">
+      <div class="hero-img">
+        <img src="images/hero.jpg" alt="পরিষ্কার ও ভাঁজ করা কাপড়" width="1600" height="1067" fetchpriority="high">
+      </div>
+      <div class="float-card fc-1">
+        <span class="fc-ic">✓</span>
+        <div><b>পিকআপ নিশ্চিত</b><small>আপনার সুবিধামতো সময়ে</small></div>
+      </div>
+      <div class="float-card fc-2">
+        <span class="fc-ic fc-ic-2">
+          <svg viewBox="0 0 24 24"><path d="M12 3c3.5 4.2 5.5 7 5.5 9.6a5.5 5.5 0 01-11 0C6.5 10 8.5 7.2 12 3z" fill="currentColor"/></svg>
+        </span>
+        <div><b>যত্নে ধোয়া</b><small>দামী পোশাকেও নিশ্চিন্ত</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-track">
+    <span>শুধু আয়রন</span><span>শুধু ওয়াশ</span><span>ওয়াশ + আয়রন</span><span>ড্রাই ক্লিনিং</span><span>স্টিম ক্লিনিং</span><span>ফ্রি পিকআপ</span><span>হোম ডেলিভারি</span>
+    <span>শুধু আয়রন</span><span>শুধু ওয়াশ</span><span>ওয়াশ + আয়রন</span><span>ড্রাই ক্লিনিং</span><span>স্টিম ক্লিনিং</span><span>ফ্রি পিকআপ</span><span>হোম ডেলিভারি</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">আমাদের সেবাসমূহ</span>
+      <h2>প্রতিটি কাপড়ের জন্য সঠিক যত্ন</h2>
+      <p>যেকোনো সেবা বেছে নিন, দাম জানতে কার্ডের বাটনে চাপ দিয়ে সরাসরি WhatsApp এ জিজ্ঞেস করুন।</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <div class="svc-img"><img src="images/iron.jpg" alt="আয়রন সেবা" loading="lazy"></div>
+        <div class="svc-body">
+          <span class="svc-tag">জনপ্রিয়</span>
+          <h3>শুধু আয়রন</h3>
+          <p>শার্ট, প্যান্ট, শাড়ি, পাঞ্জাবি — নিখুঁত ভাঁজে ইস্ত্রি করা, পরার জন্য একদম তৈরি।</p>
+          <button class="svc-link" data-svc="শুধু আয়রন">দাম জানুন <span>→</span></button>
         </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <h2>আপনার কাপড়ের যত্ন, আমাদের দায়িত্ব</h2>
-            <p class="hero-tagline">পেশাদার লন্ড্রি সেবা, আপনার দোরগোড়ায়</p>
-
-            <button onclick="openOrderModal()" class="main-cta-btn">
-                🧺 সার্ভিস পেতে ক্লিক করুন
-            </button>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-img"><img src="images/wash.jpg" alt="ওয়াশ সেবা" loading="lazy"></div>
+        <div class="svc-body">
+          <h3>শুধু ওয়াশ</h3>
+          <p>মানসম্মত ডিটারজেন্টে যত্ন করে ধোয়া ও শুকানো। রং ও কাপড়ের মান ঠিক থাকে।</p>
+          <button class="svc-link" data-svc="শুধু ওয়াশ">দাম জানুন <span>→</span></button>
         </div>
-    </section>
-
-    <!-- Order Modal -->
-    <div id="orderModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeOrderModal()">&times;</span>
-            
-            <div class="modal-header">
-                <h3>🧺 সার্ভিস অর্ডার করুন</h3>
-                <p>নিচের তথ্য পূরণ করুন</p>
-            </div>
-
-            <div class="modal-body">
-                <div class="form-step">
-                    <label for="customerAddress">
-                        <span class="step-number">১</span> আপনার সম্পূর্ণ ঠিকানা লিখুন <span class="required">*</span>
-                    </label>
-                    <input 
-                        type="text" 
-                        id="customerAddress" 
-                        placeholder="উদাহরণ: ব্লক-এফ, রোড-১২, বাসা-৩৪, বসুন্ধরা আ/এ">
-                    <div id="addressError" class="error-msg">অনুগ্রহ করে আপনার ঠিকানা লিখুন!</div>
-                </div>
-
-                <div class="form-step">
-                    <label>
-                        <span class="step-number">২</span> সার্ভিস নির্বাচন করুন <span class="required">*</span>
-                    </label>
-                    <div class="service-selection">
-                        <label class="service-card">
-                            <input type="radio" name="serviceType" value="শুধু আয়রন">
-                            <div class="card-content">
-                                <div class="service-icon">👔</div>
-                                <div class="service-name">শুধু আয়রন</div>
-                                <div class="service-desc">শুধুমাত্র ইস্ত্রি সেবা</div>
-                            </div>
-                        </label>
-                        
-                        <label class="service-card">
-                            <input type="radio" name="serviceType" value="শুধু ওয়াশ">
-                            <div class="card-content">
-                                <div class="service-icon">🧼</div>
-                                <div class="service-name">শুধু ওয়াশ</div>
-                                <div class="service-desc">শুধুমাত্র ধোয়ার সেবা</div>
-                            </div>
-                        </label>
-                        
-                        <label class="service-card">
-                            <input type="radio" name="serviceType" value="ওয়াশ + আয়রন">
-                            <div class="card-content">
-                                <div class="service-icon">✨</div>
-                                <div class="service-name">ওয়াশ + আয়রন</div>
-                                <div class="service-desc">সম্পূর্ণ প্যাকেজ</div>
-                            </div>
-                        </label>
-                    </div>
-                    <div id="serviceError" class="error-msg">অনুগ্রহ করে একটি সার্ভিস নির্বাচন করুন!</div>
-                </div>
-
-                <button onclick="submitOrder()" class="submit-order-btn">
-                    <span>💬</span>
-                    <span>WhatsApp এ অর্ডার পাঠান</span>
-                </button>
-            </div>
+      </article>
+      <article class="svc svc-feature reveal">
+        <div class="svc-img"><img src="images/fold.jpg" alt="ওয়াশ ও আয়রন প্যাকেজ" loading="lazy"></div>
+        <div class="svc-body">
+          <span class="svc-tag svc-tag-gold">সম্পূর্ণ প্যাকেজ</span>
+          <h3>ওয়াশ + আয়রন</h3>
+          <p>ধোয়া, শুকানো ও আয়রন — সব কিছু একসাথে। কাপড় ফিরে আসবে ভাঁজ করা, প্যাক করা অবস্থায়।</p>
+          <button class="svc-link" data-svc="ওয়াশ + আয়রন">দাম জানুন <span>→</span></button>
         </div>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-img"><img src="images/dryclean.jpg" alt="ড্রাই ক্লিনিং" loading="lazy"></div>
+        <div class="svc-body">
+          <h3>ড্রাই ক্লিনিং</h3>
+          <p>স্যুট, ব্লেজার, শাড়ি, শীতের পোশাক — দামী পোশাকের জন্য বিশেষ যত্নের ড্রাই ক্লিনিং।</p>
+          <button class="svc-link" data-svc="ড্রাই ক্লিনিং">দাম জানুন <span>→</span></button>
+        </div>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-img"><img src="images/machines.jpg" alt="স্টিম ক্লিনিং" loading="lazy"></div>
+        <div class="svc-body">
+          <h3>স্টিম ক্লিনিং</h3>
+          <p>আধুনিক স্টিম প্রযুক্তিতে গভীর পরিষ্কার, কাপড় থাকে নরম ও জীবাণুমুক্ত।</p>
+          <button class="svc-link" data-svc="স্টিম ক্লিনিং">দাম জানুন <span>→</span></button>
+        </div>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-img"><img src="images/basket.jpg" alt="ফ্রি পিকআপ ও ডেলিভারি" loading="lazy"></div>
+        <div class="svc-body">
+          <span class="svc-tag">ফ্রি</span>
+          <h3>পিকআপ ও ডেলিভারি</h3>
+          <p>বাসা থেকে কাপড় নিয়ে যাই এবং পরিষ্কার করে আবার আপনার দরজায় পৌঁছে দিই।</p>
+          <button class="svc-link" data-svc="পিকআপ ও ডেলিভারি">পিকআপ বুক করুন <span>→</span></button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="section section-soft" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">কিভাবে কাজ করে</span>
+      <h2>৪টি সহজ ধাপে ঝকঝকে কাপড়</h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step-n">১</span>
+        <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>অর্ডার দিন</h3>
+        <p>ফর্ম পূরণ করুন বা সরাসরি WhatsApp/কল করুন।</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-n">২</span>
+        <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="currentColor"/><circle cx="17" cy="17.5" r="1.8" fill="currentColor"/></svg></div>
+        <h3>ফ্রি পিকআপ</h3>
+        <p>আপনার বাসা থেকে আমরা কাপড় সংগ্রহ করি।</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-n">৩</span>
+        <div class="step-ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="6.5" r="1" fill="currentColor"/></svg></div>
+        <h3>যত্নে পরিষ্কার</h3>
+        <p>ওয়াশ, ড্রাই ক্লিন, স্টিম ও আয়রন — যেটা দরকার।</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-n">৪</span>
+        <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <h3>দরজায় ডেলিভারি</h3>
+        <p>ভাঁজ করা, প্যাক করা কাপড় পৌঁছে যায় আপনার বাসায়।</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap why-in">
+    <div class="why-media reveal">
+      <img src="images/hangers.jpg" alt="পরিষ্কার ও আয়রন করা জামাকাপড়" loading="lazy">
+      <div class="why-badge"><b>বসুন্ধরা</b><span>আবাসিক এলাকার নিজস্ব সেবা</span></div>
+    </div>
+    <div class="why-copy reveal">
+      <span class="kicker kicker-light">কেন আমাদের বেছে নেবেন</span>
+      <h2>সময় বাঁচান, কাপড়ের চিন্তা আমাদের হাতে ছেড়ে দিন</h2>
+      <ul class="why-list">
+        <li><span>✓</span><div><b>বাসা থেকে ফ্রি পিকআপ ও ডেলিভারি</b><p>লন্ড্রিতে যাওয়ার ঝামেলা নেই, আমরাই আসি।</p></div></li>
+        <li><span>✓</span><div><b>প্রতিটি কাপড় আলাদা যত্নে</b><p>কাপড়ের ধরন বুঝে ধোয়া, ড্রাই ক্লিন বা স্টিম।</p></div></li>
+        <li><span>✓</span><div><b>নিখুঁত আয়রন ও সুন্দর প্যাকিং</b><p>ফেরত পাবেন পরার জন্য একদম প্রস্তুত অবস্থায়।</p></div></li>
+        <li><span>✓</span><div><b>WhatsApp এ সহজ অর্ডার</b><p>এক মিনিটে অর্ডার, দ্রুত উত্তর।</p></div></li>
+      </ul>
+      <a href="#order" class="btn btn-light btn-lg">পিকআপ বুক করুন</a>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="section" id="order">
+  <div class="wrap order-in">
+    <div class="order-info reveal">
+      <span class="kicker">অর্ডার করুন</span>
+      <h2>এক মিনিটে পিকআপ বুক করুন</h2>
+      <p>নিচের তথ্যগুলো দিন। "WhatsApp এ অর্ডার পাঠান" চাপলে আপনার অর্ডার তৈরি হয়ে আমাদের WhatsApp এ চলে যাবে, আমরা দ্রুত পিকআপের সময় জানিয়ে দেবো।</p>
+      <div class="order-perks">
+        <div><b>ফ্রি</b><span>পিকআপ</span></div>
+        <div><b>ফ্রি</b><span>ডেলিভারি</span></div>
+        <div><b>সহজ</b><span>WhatsApp অর্ডার</span></div>
+      </div>
+      <div class="order-call">
+        <span>সরাসরি কথা বলতে চান?</span>
+        <a href="tel:+8801779493058">01779-493058</a>
+        <a href="tel:+8801775776473">01775-776473</a>
+      </div>
     </div>
 
-    <!-- Services -->
-    <section class="services">
-        <div class="container">
-            <h3>আমাদের সেবাসমূহ</h3>
-            <div class="service-list">
-                <div class="service-item">
-                    <h4><span class="checkmark">✓</span> ফ্রি পিক আপ ও ডেলিভারি</h4>
-                    <p>আপনার বাসা থেকে কাপড় নিয়ে যাবো এবং পরিষ্কার করে পৌঁছে দিবো</p>
-                </div>
-                <div class="service-item">
-                    <h4><span class="checkmark">✓</span> ফুল প্যাকেজ সার্ভিস</h4>
-                    <p>ওয়াশ, ড্রাই এবং আয়রনিং - সব কিছু একসাথে পাবেন</p>
-                </div>
-                <div class="service-item">
-                    <h4><span class="checkmark">✓</span> ড্রাই ক্লিনিং</h4>
-                    <p>বিশেষ যত্নে আপনার দামী পোশাকের ড্রাই ক্লিনিং</p>
-                </div>
-                <div class="service-item">
-                    <h4><span class="checkmark">✓</span> স্টিম ক্লিনিং</h4>
-                    <p>আধুনিক স্টিম প্রযুক্তিতে গভীর পরিষ্কারতা</p>
-                </div>
-            </div>
+    <form class="order-card reveal" id="orderForm" novalidate>
+      <div class="field">
+        <label for="oName">আপনার নাম</label>
+        <input id="oName" type="text" placeholder="যেমন: রাকিব হাসান" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="oPhone">মোবাইল নাম্বার <em>*</em></label>
+        <input id="oPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel">
+        <small class="err" id="ePhone">সঠিক মোবাইল নাম্বার লিখুন</small>
+      </div>
+      <div class="field">
+        <label for="oAddress">সম্পূর্ণ ঠিকানা <em>*</em></label>
+        <textarea id="oAddress" rows="2" placeholder="ব্লক, রোড, বাসা নং, ফ্ল্যাট (বসুন্ধরা আ/এ)"></textarea>
+        <small class="err" id="eAddress">অনুগ্রহ করে আপনার ঠিকানা লিখুন</small>
+      </div>
+      <div class="field">
+        <label>সার্ভিস নির্বাচন করুন <em>*</em></label>
+        <div class="choice-grid">
+          <label class="choice"><input type="radio" name="svc" value="শুধু আয়রন"><span><i>👔</i>শুধু আয়রন</span></label>
+          <label class="choice"><input type="radio" name="svc" value="শুধু ওয়াশ"><span><i>🫧</i>শুধু ওয়াশ</span></label>
+          <label class="choice"><input type="radio" name="svc" value="ওয়াশ + আয়রন"><span><i>✨</i>ওয়াশ + আয়রন</span></label>
+          <label class="choice"><input type="radio" name="svc" value="ড্রাই ক্লিনিং"><span><i>🧥</i>ড্রাই ক্লিনিং</span></label>
+          <label class="choice"><input type="radio" name="svc" value="স্টিম ক্লিনিং"><span><i>♨️</i>স্টিম ক্লিনিং</span></label>
+          <label class="choice"><input type="radio" name="svc" value="একাধিক সেবা"><span><i>🧺</i>একাধিক সেবা</span></label>
         </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="contact">
-        <div class="container">
-            <h3>যোগাযোগ করুন</h3>
-            <p>আজই আমাদের সেবা নিন এবং অনুভব করুন পার্থক্য</p>
-            
-            <div class="contact-info">
-                <div class="contact-detail">
-                    <h4>হটলাইন ১</h4>
-                    <p>+880 1779-493058</p>
-                </div>
-                <div class="contact-detail">
-                    <h4>হটলাইন ২</h4>
-                    <p>+880 1775-776473</p>
-                </div>
-                <div class="contact-detail">
-                    <h4>ঠিকানা</h4>
-                    <p>বসুন্ধরা আ/এ, ঢাকা</p>
-                </div>
-                <div class="contact-detail">
-                    <h4>সোশ্যাল</h4>
-                    <p>@liw@gmail.com</p>
-                </div>
-            </div>
-
-            <a href="https://wa.me/8801775776473?text=আসসালামু%20আলাইকুম!%20আমি%20লন্ড্রি%20সার্ভিস%20সম্পর্কে%20জানতে%20চাই।" class="direct-whatsapp" target="_blank">
-                💬 সরাসরি WhatsApp এ মেসেজ করুন
-            </a>
+        <small class="err" id="eSvc">একটি সার্ভিস নির্বাচন করুন</small>
+      </div>
+      <div class="field">
+        <label>পিকআপের সুবিধাজনক সময়</label>
+        <div class="pill-row">
+          <label class="pill"><input type="radio" name="slot" value="সকাল" checked><span>সকাল</span></label>
+          <label class="pill"><input type="radio" name="slot" value="দুপুর"><span>দুপুর</span></label>
+          <label class="pill"><input type="radio" name="slot" value="বিকাল"><span>বিকাল</span></label>
+          <label class="pill"><input type="radio" name="slot" value="সন্ধ্যা"><span>সন্ধ্যা</span></label>
         </div>
-    </section>
+      </div>
+      <div class="field">
+        <label for="oNote">অতিরিক্ত তথ্য (ঐচ্ছিক)</label>
+        <input id="oNote" type="text" placeholder="যেমন: ১০টা শার্ট, ২টা শাড়ি">
+      </div>
+      <button type="submit" class="btn btn-wa btn-block btn-lg">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.3 11.3 0 01-4.4-3.9c-.3-.5-1-1.5-1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z" fill="currentColor"/></svg>
+        WhatsApp এ অর্ডার পাঠান
+      </button>
+      <p class="form-note">আপনার তথ্য শুধু অর্ডারের জন্য ব্যবহার হবে।</p>
+    </form>
+  </div>
+</section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; ২০২৬ লন্ড্রি ও আয়রনিং সার্ভিস। সর্বস্বত্ব সংরক্ষিত।</p>
-            <p style="margin-top: 0.5rem;">বসুন্ধরা এলাকার সবচেয়ে বিশ্বস্ত লন্ড্রি সেবা</p>
-        </div>
-    </footer>
+<!-- FAQ -->
+<section class="section section-soft" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">প্রশ্নোত্তর</span>
+      <h2>সাধারণ জিজ্ঞাসা</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal" open>
+        <summary>কিভাবে অর্ডার করবো?</summary>
+        <p>উপরের অর্ডার ফর্ম পূরণ করে "WhatsApp এ অর্ডার পাঠান" চাপুন, অথবা সরাসরি 01779-493058 / 01775-776473 নাম্বারে কল করুন।</p>
+      </details>
+      <details class="reveal">
+        <summary>পিকআপ ও ডেলিভারি কি সত্যিই ফ্রি?</summary>
+        <p>হ্যাঁ। বসুন্ধরা আবাসিক এলাকায় বাসা থেকে কাপড় নিয়ে যাওয়া এবং পৌঁছে দেওয়া সম্পূর্ণ ফ্রি।</p>
+      </details>
+      <details class="reveal">
+        <summary>কোন কোন এলাকায় সেবা দেন?</summary>
+        <p>আমরা বসুন্ধরা আবাসিক এলাকায় সেবা দিই। আশেপাশের এলাকা হলে আগে WhatsApp এ জিজ্ঞেস করে নিন।</p>
+      </details>
+      <details class="reveal">
+        <summary>দাম কিভাবে জানবো?</summary>
+        <p>কোন কাপড় কয়টি এবং কোন সেবা চান তা WhatsApp এ জানালে আমরা সাথে সাথে দাম জানিয়ে দেবো।</p>
+      </details>
+      <details class="reveal">
+        <summary>দামী বা নাজুক পোশাক দেওয়া যাবে?</summary>
+        <p>অবশ্যই। স্যুট, ব্লেজার, শাড়ি ও নাজুক কাপড়ের জন্য আমাদের আছে বিশেষ যত্নের ড্রাই ক্লিনিং ও স্টিম ক্লিনিং।</p>
+      </details>
+    </div>
+  </div>
+</section>
 
-    <script>
-        function openOrderModal() {
-            document.getElementById('orderModal').classList.add('show');
-            document.body.style.overflow = 'hidden';
-        }
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <h2>আজই সেবা নিন, পার্থক্যটা নিজেই অনুভব করুন</h2>
+        <p>একটা মেসেজেই কাপড় পরিষ্কারের সব ঝামেলা শেষ।</p>
+      </div>
+      <a href="#" class="btn btn-wa btn-lg js-wa">WhatsApp এ মেসেজ করুন</a>
+    </div>
+    <div class="contact-grid">
+      <a class="c-card reveal" href="tel:+8801779493058">
+        <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg></span>
+        <small>হটলাইন ১</small><b class="num">01779-493058</b>
+      </a>
+      <a class="c-card reveal" href="tel:+8801775776473">
+        <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg></span>
+        <small>হটলাইন ২</small><b class="num">01775-776473</b>
+      </a>
+      <div class="c-card reveal">
+        <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z" fill="currentColor"/></svg></span>
+        <small>ঠিকানা</small><b>বসুন্ধরা আ/এ, ঢাকা</b>
+      </div>
+      <a class="c-card reveal" href="mailto:liw@gmail.com">
+        <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <small>ইমেইল</small><b class="num">liw@gmail.com</b>
+      </a>
+    </div>
+  </div>
+</section>
 
-        function closeOrderModal() {
-            document.getElementById('orderModal').classList.remove('show');
-            document.body.style.overflow = 'auto';
-            document.getElementById('customerAddress').value = '';
-            document.querySelectorAll('input[name="serviceType"]').forEach(r => r.checked = false);
-            document.getElementById('addressError').classList.remove('show');
-            document.getElementById('serviceError').classList.remove('show');
-        }
+</main>
 
-        window.onclick = function(event) {
-            if (event.target === document.getElementById('orderModal')) {
-                closeOrderModal();
-            }
-        }
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <a href="#top" class="brand brand-foot">
+        <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 11l5-3h6l5 3 7 5-4 6-3-2v17H16V20l-3 2-4-6z" fill="currentColor"/><circle cx="34" cy="34" r="7" fill="#fff"/><path d="M34 29c2 2.4 3.2 4 3.2 5.4a3.2 3.2 0 01-6.4 0c0-1.4 1.2-3 3.2-5.4z" fill="#19b6c9"/></svg></span>
+        <span class="brand-text"><b>লন্ড্রি ও আয়রনিং</b><small>বসুন্ধরা এলাকার বিশ্বস্ত লন্ড্রি সেবা</small></span>
+      </a>
+      <nav class="foot-nav">
+        <a href="#services">সেবাসমূহ</a><a href="#how">কিভাবে কাজ করে</a><a href="#order">অর্ডার</a><a href="#faq">প্রশ্নোত্তর</a><a href="#contact">যোগাযোগ</a>
+      </nav>
+    </div>
+    <div class="copy">© ২০২৬ লন্ড্রি ও আয়রনিং সার্ভিস। সর্বস্বত্ব সংরক্ষিত।</div>
+    <div class="credit">
+      <span class="credit-label">Designed &amp; developed by</span>
+      <a class="credit-name" href="https://www.linkedin.com/in/abid-islam-a926ab2b5/" target="_blank" rel="noopener">
+        <span class="li-ic"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.35-.03-3.08-1.88-3.08-1.88 0-2.17 1.47-2.17 2.98V21H9z" fill="currentColor"/></svg></span>
+        Abid Islam
+      </a>
+    </div>
+  </div>
+</footer>
 
-        function submitOrder() {
-            const address = document.getElementById('customerAddress').value.trim();
-            const selectedService = document.querySelector('input[name="serviceType"]:checked');
-            
-            document.getElementById('addressError').classList.remove('show');
-            document.getElementById('serviceError').classList.remove('show');
-            
-            let hasError = false;
+<!-- Mobile action bar -->
+<div class="mbar">
+  <a href="tel:+8801779493058" class="mbar-call">
+    <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>কল
+  </a>
+  <a href="#order" class="mbar-order">পিকআপ বুক করুন</a>
+  <a href="#" class="mbar-wa js-wa" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.3 11.3 0 01-4.4-3.9c-.3-.5-1-1.5-1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z" fill="currentColor"/></svg>
+  </a>
+</div>
+<a href="#" class="wa-float js-wa" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.3 11.3 0 01-4.4-3.9c-.3-.5-1-1.5-1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z" fill="currentColor"/></svg>
+</a>
 
-            if (!address) {
-                document.getElementById('addressError').classList.add('show');
-                document.getElementById('customerAddress').focus();
-                hasError = true;
-            }
+<div class="toast" id="toast"></div>
 
-            if (!selectedService) {
-                document.getElementById('serviceError').classList.add('show');
-                hasError = true;
-            }
-
-            if (hasError) {
-                return;
-            }
-
-            const message = `আসসালামু আলাইকুম! 
-
-আমি লন্ড্রি সার্ভিস নিতে চাই।
-
-📍 ঠিকানা: ${address}
-
-🧺 সার্ভিস: ${selectedService.value}
-
-অনুগ্রহ করে আমাকে জানান কখন পিক আপ করতে পারবেন।
-
-ধন্যবাদ!`;
-
-            const whatsappURL = `https://wa.me/8801775776473?text=${encodeURIComponent(message)}`;
-            window.open(whatsappURL, '_blank');
-            
-            setTimeout(() => closeOrderModal(), 500);
-        }
-
-        document.getElementById('customerAddress').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') submitOrder();
-        });
-    </script>
+<script src="script.js"></script>
 </body>
 </html>
